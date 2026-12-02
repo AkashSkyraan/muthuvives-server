@@ -162,7 +162,7 @@ class AbouUsModel {
         const assetBaseUrl = process.env.ASSET_URL || "";
         const mappedRows = (rows || []).map((row) => ({
             ...row,
-            assetUrl: row.image ? `${assetBaseUrl}/${row.image}` : null,
+            assetUrl: row.image ? `${assetBaseUrl}${row.image}` : null,
         }));
         if (data.id) {
             return mappedRows.length > 0 ? mappedRows[0] : null;

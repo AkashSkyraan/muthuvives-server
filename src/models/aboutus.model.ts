@@ -194,7 +194,7 @@ export class AbouUsModel {
 
     const mappedRows = (rows || []).map((row: any) => ({
       ...row,
-      assetUrl: row.image ? `${assetBaseUrl}/${row.image}` : null,
+      assetUrl: row.image ? `${assetBaseUrl}${row.image}` : null,
     }));
 
     if (data.id) {
