@@ -38,6 +38,7 @@ class GalleryController {
             if (galleryId && !galleries) {
                 return (0, helper_1.sendResponse)(res, 200, 0, [], "Gallery image not found", []);
             }
+            // console.log("asset url", process.env.ASSET_URL)
             const assetUrl = process.env.ASSET_URL || "";
             if (galleryId) {
                 galleries.image = galleries.image
