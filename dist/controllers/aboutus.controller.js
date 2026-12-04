@@ -4,6 +4,7 @@ exports.AboutUsController = void 0;
 const helper_1 = require("../utils/helper");
 const validator_1 = require("../utils/validator");
 const aboutus_model_1 = require("../models/aboutus.model");
+// console.log("first")
 class AboutUsController {
     static async addUpdateAboutUs(req, res) {
         try {

@@ -6,6 +6,8 @@ import {
 } from "../utils/validator";
 import { AbouUsModel } from "../models/aboutus.model";
 
+// console.log("first")
+
 export class AboutUsController {
   static async addUpdateAboutUs(req: Request, res: Response) {
     try {
