@@ -16,3 +16,4 @@ const db = promise_1.default.createPool({
     queueLimit: 0,
 });
 exports.default = db;
+// console.log("first")
