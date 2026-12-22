@@ -22,7 +22,7 @@ class DashController {
             if (!status) {
                 return (0, helper_1.sendResponse)(res, 400, 0, [], "Status is required", []);
             }
-            const allowedStatuses = ["approved", "rejected", "sold"];
+            const allowedStatuses = ["approved", "rejected", "sold", "posted"];
             if (!allowedStatuses.includes(status)) {
                 return (0, helper_1.sendResponse)(res, 400, 0, [], "Invalid status. Allowed: approved, rejected, sold", []);
             }

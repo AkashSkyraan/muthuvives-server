@@ -174,7 +174,6 @@ class FormModule {
             prop_id ?? null,
             user_id ?? null,
         ]);
-        console.log(result);
         if (result.affectedRows === 0) {
             throw new Error("Property not found");
         }
@@ -916,7 +915,10 @@ class FormModule {
         // USER
         // ============================================================
         if (user_id && filter_by_owner) {
-            baseWhere += ` AND pf.user_id = ?`;
+            baseWhere += `
+    AND pf.user_id = ?
+    AND (pf.type IS NULL OR pf.type != 'admin')
+  `;
             baseParams.push(user_id);
         }
         // ============================================================

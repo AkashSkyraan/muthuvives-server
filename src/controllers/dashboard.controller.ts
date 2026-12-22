@@ -376,7 +376,7 @@ export class DashController {
         return sendResponse(res, 400, 0, [], "Status is required", []);
       }
 
-      const allowedStatuses = ["approved", "rejected", "sold"];
+      const allowedStatuses = ["approved", "rejected", "sold", "posted"];
 
       if (!allowedStatuses.includes(status)) {
         return sendResponse(

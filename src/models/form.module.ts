@@ -230,8 +230,6 @@ export class FormModule {
       ],
     );
 
-    console.log(result);
-
     if (result.affectedRows === 0) {
       throw new Error("Property not found");
     }
@@ -1202,7 +1200,10 @@ export class FormModule {
     // USER
     // ============================================================
     if (user_id && filter_by_owner) {
-      baseWhere += ` AND pf.user_id = ?`;
+      baseWhere += `
+    AND pf.user_id = ?
+    AND (pf.type IS NULL OR pf.type != 'admin')
+  `;
       baseParams.push(user_id);
     }
 

@@ -153,6 +153,19 @@ export class DashboardModel {
       params = ["sold", prop_id];
     }
 
+    if (status === "posted") {
+      query = `
+      UPDATE prop_form
+      SET
+        status = ?,
+        rejected_reason = NULL
+      WHERE prop_id = ?
+       
+    `;
+
+      params = ["posted", prop_id];
+    }
+
     const result: any = await executeQuery(query, params);
 
     if (!result?.affectedRows) {
