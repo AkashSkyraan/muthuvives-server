@@ -53,6 +53,7 @@ class DashboardModel {
       UPDATE prop_form
       SET
         status = ?,
+        purchased_at = NOW(),
         rejected_reason = NULL
       WHERE prop_id = ?
        
