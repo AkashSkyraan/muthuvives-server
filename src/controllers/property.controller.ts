@@ -398,6 +398,7 @@ export class PropertyController {
         facingDirection,
         search_loc,
       } = req.query;
+      const propertyType = req.query.type ?? req.query["type[]"];
 
       const page = Math.max(Number(req.query.page) || 1, 1);
       const limit = Math.max(Number(req.query.limit) || 5, 1);
@@ -454,7 +455,7 @@ export class PropertyController {
 
       const data = await FormModule.getPropertyBasedOnTypes({
         status: statusArray,
-        type: type ? String(type) : null,
+        type: propertyType ? String(propertyType) : null,
         location: location ? String(location) : null,
 
         user_id: user_id ? Number(user_id) : null,

@@ -234,6 +234,7 @@ class PropertyController {
     static async getPropertyBasedOnTypes(req, res) {
         try {
             const { status, type, location, user_id, min_price, max_price, amenities, prop_highlights, search, facingDirection, search_loc, } = req.query;
+            const propertyType = req.query.type ?? req.query["type[]"];
             const page = Math.max(Number(req.query.page) || 1, 1);
             const limit = Math.max(Number(req.query.limit) || 5, 1);
             const offset = (page - 1) * limit;
@@ -281,7 +282,7 @@ class PropertyController {
                 : [];
             const data = await form_module_1.FormModule.getPropertyBasedOnTypes({
                 status: statusArray,
-                type: type ? String(type) : null,
+                type: propertyType ? String(propertyType) : null,
                 location: location ? String(location) : null,
                 user_id: user_id ? Number(user_id) : null,
                 filter_by_owner: true,
