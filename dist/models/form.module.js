@@ -484,7 +484,7 @@ class FormModule {
       expired_at,
       sold_at
     FROM prop_form
-    WHERE prop_id = ?
+    WHERE prop_id = ? AND is_active = 1
     LIMIT 1
     `, [prop_id]);
         return rows;
@@ -529,21 +529,25 @@ class FormModule {
         // Total recent views
         const countRows = await (0, helper_1.executeQuery)(`
     SELECT COUNT(*) AS total
-    FROM recent_views
-    WHERE user_id = ?
+FROM recent_views rv
+INNER JOIN prop_form p ON p.prop_id = rv.prop_id
+WHERE rv.user_id = ?
+AND p.is_active = 1
     `, [user_id]);
         const total = Number(countRows?.[0]?.total || 0);
         // Get recent view records
         const recentViews = await (0, helper_1.executeQuery)(`
     SELECT
-      id,
-      user_id,
-      prop_id,
-      created_at
-    FROM recent_views
-    WHERE user_id = ?
-    ORDER BY created_at DESC, id DESC
-    LIMIT ? OFFSET ?
+  rv.id,
+  rv.user_id,
+  rv.prop_id,
+  rv.created_at
+FROM recent_views rv
+INNER JOIN prop_form p ON p.prop_id = rv.prop_id
+WHERE rv.user_id = ?
+AND p.is_active = 1
+ORDER BY rv.created_at DESC, rv.id DESC
+LIMIT ? OFFSET ?
     `, [user_id, limit, offset]);
         const properties = [];
         for (const recent of recentViews) {
@@ -908,7 +912,7 @@ class FormModule {
         // BASE WHERE
         // ============================================================
         let baseWhere = `
-    WHERE pf.created_at IS NOT NULL
+    WHERE pf.created_at IS NOT NULL AND pf.is_active = 1
   `;
         const baseParams = [];
         // ============================================================
@@ -1366,7 +1370,7 @@ class FormModule {
     static async getBookmarkProperties(data) {
         const { user_id, page = 1, limit = 10, offset = 0, type, search } = data;
         let filterWhere = `
-    WHERE pb.user_id = ?
+    WHERE pb.user_id = ? AND is_active = 1
   `;
         const filterParams = [user_id];
         if (type) {

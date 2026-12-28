@@ -642,7 +642,7 @@ export class FormModule {
       expired_at,
       sold_at
     FROM prop_form
-    WHERE prop_id = ?
+    WHERE prop_id = ? AND is_active = 1
     LIMIT 1
     `,
       [prop_id],
@@ -707,8 +707,10 @@ export class FormModule {
     const countRows: any = await executeQuery(
       `
     SELECT COUNT(*) AS total
-    FROM recent_views
-    WHERE user_id = ?
+FROM recent_views rv
+INNER JOIN prop_form p ON p.prop_id = rv.prop_id
+WHERE rv.user_id = ?
+AND p.is_active = 1
     `,
       [user_id],
     );
@@ -719,14 +721,16 @@ export class FormModule {
     const recentViews: any = await executeQuery(
       `
     SELECT
-      id,
-      user_id,
-      prop_id,
-      created_at
-    FROM recent_views
-    WHERE user_id = ?
-    ORDER BY created_at DESC, id DESC
-    LIMIT ? OFFSET ?
+  rv.id,
+  rv.user_id,
+  rv.prop_id,
+  rv.created_at
+FROM recent_views rv
+INNER JOIN prop_form p ON p.prop_id = rv.prop_id
+WHERE rv.user_id = ?
+AND p.is_active = 1
+ORDER BY rv.created_at DESC, rv.id DESC
+LIMIT ? OFFSET ?
     `,
       [user_id, limit, offset],
     );
@@ -1191,7 +1195,7 @@ export class FormModule {
     // BASE WHERE
     // ============================================================
     let baseWhere = `
-    WHERE pf.created_at IS NOT NULL
+    WHERE pf.created_at IS NOT NULL AND pf.is_active = 1
   `;
 
     const baseParams: any[] = [];
@@ -1749,7 +1753,7 @@ export class FormModule {
     const { user_id, page = 1, limit = 10, offset = 0, type, search } = data;
 
     let filterWhere = `
-    WHERE pb.user_id = ?
+    WHERE pb.user_id = ? AND is_active = 1
   `;
 
     const filterParams: any[] = [user_id];

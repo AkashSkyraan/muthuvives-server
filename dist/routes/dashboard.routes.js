@@ -143,4 +143,31 @@ router.put("/status",
   }
 */
 dashboard_controller_1.DashController.updatePropertyStatus);
+// property delete
+router.post("/deleteprop", 
+/*
+  #swagger.tags = ['Admin']
+  #swagger.summary = 'Delete Property Status'
+
+  #swagger.parameters['body'] = {
+    in: 'body',
+    required: true,
+    schema: {
+      prop_id: "PABCDE123"
+    }
+  }
+
+  #swagger.responses[200] = {
+    description: 'Property deleted successfully'
+  }
+
+  #swagger.responses[400] = {
+    description: 'Invalid request'
+  }
+
+  #swagger.responses[404] = {
+    description: 'Property not found'
+  }
+*/
+dashboard_controller_1.DashController.deleteProperty);
 exports.default = router;

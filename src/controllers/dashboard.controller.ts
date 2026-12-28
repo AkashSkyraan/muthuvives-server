@@ -428,4 +428,42 @@ export class DashController {
       ]);
     }
   }
+
+// property delete
+static async deleteProperty(req: Request, res: Response) {
+  try {
+    const { prop_id } = req.body;
+
+    if (!prop_id) {
+      return sendResponse(
+        res,
+        200,
+        0,
+        [],
+        "Property ID is required",
+        [],
+      );
+    }
+
+    const data = await DashboardModel.deleteProperty({
+      prop_id: String(prop_id),
+    });
+
+    return sendResponse(
+      res,
+      200,
+      1,
+      [],
+      "Property deleted successfully",
+      [],
+    );
+  } catch (error: any) {
+    console.error("deleteProperty error:", error);
+
+    return sendResponse(res, 500, 0, [], "Internal server error", [
+      error?.message || error,
+    ]);
+  }
+}
+
 }

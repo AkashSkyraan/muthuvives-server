@@ -143,6 +143,17 @@ class DashboardModel {
             total,
         };
     }
+    // property delete
+    static async deleteProperty({ prop_id, }) {
+        const query = `
+    UPDATE prop_form
+    SET is_active = 0
+    WHERE prop_id = ?
+  `;
+        const params = [prop_id];
+        const result = await (0, helper_1.executeQuery)(query, params);
+        return result;
+    }
 }
 exports.DashboardModel = DashboardModel;
 _a = DashboardModel;
